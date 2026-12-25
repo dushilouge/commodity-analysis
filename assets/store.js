@@ -274,7 +274,7 @@
             ctx.fillRect(0, 0, w, h);
             if (typeof ctx.drawImage === 'function') ctx.drawImage(img, 0, 0, w, h);
             out = canvas.toDataURL('image/jpeg', q);
-            if (out.length * 0.75 <= 950 * 1024) break;
+            if (out.length * 0.75 <= 700 * 1024) break;
             if (attempt < 2 && Math.max(w, h) > 1280) scale *= 0.8;
             else q = Math.max(0.55, q - 0.1);
           }
