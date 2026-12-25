@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>内容管理后台 · 大宗商品分析</title>
+  <meta name="theme-color" content="#101d2c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101d2c'/%3E%3Crect x='14' y='30' width='8' height='20' rx='2' fill='%23f6f3ec'/%3E%3Crect x='28' y='18' width='8' height='32' rx='2' fill='%23b78540'/%3E%3Crect x='42' y='24' width='8' height='26' rx='2' fill='%23f6f3ec'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="container admin-top-inner">
+      <a class="brand" href="index.html" aria-label="大宗商品分析">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text"><strong>大宗商品分析</strong><small>COMMODITY INSIGHT</small></span>
+      </a>
+      <span class="admin-top-title">内容管理后台</span>
+      <div class="admin-top-actions">
+        <a href="index.html?preview=1" target="_blank" rel="noopener" id="previewLink">预览草稿 ↗</a>
+        <a href="index.html" target="_blank" rel="noopener">查看网站 ↗</a>
+        <button type="button" id="logoutBtn" hidden>退出登录</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 登录门 -->
+  <div class="login-gate" id="loginGate" hidden>
+    <form class="login-card" id="loginForm" autocomplete="off">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text"><strong>大宗商品分析</strong><small>COMMODITY INSIGHT</small></span>
+      </div>
+      <h2>管理员登录</h2>
+      <p class="login-desc">本站是免费的纯静态网站。发布内容时，后台会通过 GitHub API 把文字和图片保存到你的 GitHub 仓库，GitHub Pages 随后自动更新网站，不需要购买服务器。</p>
+      <div class="login-row">
+        <label class="field"><span>GitHub 仓库</span><input id="loginRepo" type="text" placeholder="owner/repo" spellcheck="false" autocapitalize="off" required></label>
+        <label class="field"><span>分支</span><input id="loginBranch" type="text" placeholder="main" spellcheck="false" autocapitalize="off" required></label>
+      </div>
+      <label class="field"><span>GitHub Token（Fine-grained PAT）</span><input id="loginToken" type="password" placeholder="github_pat_…" spellcheck="false" autocapitalize="off" required></label>
+      <div class="form-error" id="loginError" hidden></div>
+      <button type="submit" class="button button-primary button-full" id="loginSubmit">连接 GitHub 并进入后台</button>
+      <div class="login-alt">或者</div>
+      <button type="button" class="button button-outline button-full" id="localEnterBtn">仅本地预览（不发布，修改只保存在本机）</button>
+      <details class="token-help">
+        <summary>如何获取 Token？（首次使用必看）</summary>
+        <ol>
+          <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained personal access token</a>（Settings → Developer settings → Personal access tokens → Fine-grained tokens）。</li>
+          <li>Token name 随便填，例如 <code>commodity-admin</code>；Expiration 选一个你方便的时间（到期后重新生成并替换即可）。</li>
+          <li>Repository access 选 <strong>Only select repositories</strong>，勾选 <code id="helpRepo">dushilouge/commodity-analysis</code>。</li>
+          <li>Repository permissions 里找到 <strong>Contents</strong>，设为 <strong>Read and write</strong>（Metadata 会自动变为只读，无需修改）。</li>
+          <li>点击 Generate token 并复制 <code>github_pat_…</code>，粘贴到上面的输入框。</li>
+        </ol>
+      </details>
+      <p class="login-hint">Token 只保存在本机浏览器中，仅用于直接访问 api.github.com，不会发送到其他任何地方。</p>
+    </form>
+  </div>
+
+  <!-- 工作区 -->
+  <main class="container admin-shell" id="adminShell" hidden>
+    <aside class="admin-sidebar">
+      <div class="side-head"><strong>今日发布品种</strong><p class="side-count" id="sideCount">已选 0 / 5 个品种</p></div>
+      <div class="side-list" id="sideList"></div>
+      <div class="side-tip">
+        <span><b>勾选</b>表示今天发布该品种，每天需要正好 <b>5 个</b>（7 选 5 自由组合）。</span>
+        <span><b>点击名称</b>在右侧编辑该品种的图文。</span>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <section class="publish-bar" aria-label="发布操作">
+        <div class="pub-info">
+          <div class="pub-status"><i class="pub-dot" id="pubDot"></i><span id="pubStatusText">正在加载…</span></div>
+          <div class="pub-sub" id="pubSub">—</div>
+        </div>
+        <div class="pub-actions">
+          <button type="button" class="button button-outline button-small" id="resetBtn">恢复为线上</button>
+          <button type="button" class="button button-primary button-small" id="publishBtn">发布更新</button>
+        </div>
+        <p class="pub-progress" id="pubProgress" hidden></p>
+      </section>
+
+      <section class="panel" id="heroPanel">
+        <div class="panel-head">
+          <div><h2>首页设置</h2><p>首屏左侧文案与右侧“今日重点”卡片；卡片内容跟随所选品种的封面、方向、周期自动变化。</p></div>
+        </div>
+        <div class="hero-settings">
+          <div class="form-grid">
+            <div class="grid-2">
+              <label class="field"><span>主标题第一行</span><input type="text" data-hero="title1" maxlength="30" placeholder="用K线读懂结构，" autocomplete="off"></label>
+              <label class="field"><span>主标题第二行（金色强调）</span><input type="text" data-hero="title2" maxlength="30" placeholder="用图文记录趋势。" autocomplete="off"></label>
+            </div>
+            <label class="field"><span>首屏导语</span><textarea data-hero="lead" maxlength="240" rows="3" placeholder="站点导语…"></textarea></label>
+            <label class="field"><span>首屏卡片品种（从今日发布的 5 个中选择）</span><select data-hero="recordId" id="heroRecordSelect"></select></label>
+          </div>
+          <div class="hero-preview">
+            <span class="hero-preview-label">首屏卡片预览</span>
+            <div class="hero-preview-media"><img id="heroPreviewImg" src="assets/charts/chart-range.svg" alt="首屏卡片预览"></div>
+            <div>
+              <strong id="heroPreviewTitle">—</strong>
+              <span id="heroPreviewMeta">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="editorPanel">
+        <div class="editor-empty">从左侧选择一个品种，开始编辑图文内容。</div>
+      </section>
+
+      <section class="panel" id="historyPanel">
+        <div class="panel-head">
+          <div><h2>历史版本</h2><p>每次发布覆盖旧内容时，旧版本会保留在这里（最多 5 个），可以随时恢复为草稿后重新发布。</p></div>
+        </div>
+        <div id="historyList"><div class="empty-tip">选择一个品种后查看历史版本。</div></div>
+      </section>
+
+      <section class="panel" id="backupPanel">
+        <div class="panel-head">
+          <div><h2>数据备份</h2><p>导出当前全部文字与图片为 JSON 文件留档；导入后会成为本机草稿，点击“发布更新”才会公开。</p></div>
+        </div>
+        <div class="backup-actions">
+          <button type="button" class="button button-outline button-small" id="exportBtn">导出备份 JSON</button>
+          <button type="button" class="button button-outline button-small" id="importBtn">导入备份 JSON</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/seed.js"></script>
+  <script src="assets/store.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

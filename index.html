@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大宗商品分析 · 每日图文研判</title>
+  <meta name="description" content="大宗商品分析：每天从螺纹钢、黄金、白银、原油、碳酸锂、鸡蛋、生猪中精选 5 个品种，以K线图形与文字记录走势结构、未来情景与关键位置。">
+  <meta name="theme-color" content="#101d2c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101d2c'/%3E%3Crect x='14' y='30' width='8' height='20' rx='2' fill='%23f6f3ec'/%3E%3Crect x='28' y='18' width='8' height='32' rx='2' fill='%23b78540'/%3E%3Crect x='42' y='24' width='8' height='26' rx='2' fill='%23f6f3ec'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="preview-bar" id="previewBar" hidden><span>本地草稿预览 · 仅本机可见，发布后访客才能看到</span><a href="admin.html">返回后台</a></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="大宗商品分析首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text"><strong>大宗商品分析</strong><small>COMMODITY INSIGHT</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a href="#latest" class="active">今日研判</a>
+        <a href="#pool">关注品种</a>
+        <a href="#method">研判方法</a>
+      </nav>
+      <div class="header-actions">
+        <a class="admin-link" href="admin.html">后台管理</a>
+        <button class="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span>K线图形 · 每日更新 · 5 个品种</div>
+          <h1 id="heroHeading">用K线读懂结构，<br><em>用图文记录趋势。</em></h1>
+          <p class="hero-lead" id="heroLead">每天从 7 个重点品种中精选 5 个，以K线图形为核心，配合文字记录未来情景、关键位置与失效边界。不预测唯一答案，只做可观察、可验证、可应对的研判。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#latest">查看今日研判 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#method">了解研判方法</a>
+          </div>
+          <div class="hero-meta" aria-label="站点特点">
+            <div><strong>每日 5 个品种</strong><span>7 选 5 自由组合</span></div>
+            <div><strong>图形 + 文字</strong><span>1—6 张K线图配研判</span></div>
+            <div><strong>情景化应对</strong><span>情景 · 位置 · 失效条件</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="今日重点研判">
+          <div class="hero-card-head">
+            <div><span class="hero-label">今日重点</span><strong id="heroChartTitle">螺纹钢 · 日线结构观察</strong></div>
+            <span class="date-chip" id="heroDate">12.25</span>
+          </div>
+          <div class="hero-card-media"><img id="heroChartImage" src="assets/charts/chart-down.svg" alt="螺纹钢日线K线研判图"></div>
+          <div class="hero-card-foot">
+            <div><span>周期</span><strong id="heroCycle">日线</strong></div>
+            <div><span>倾向</span><strong id="heroDirection" class="tone-bear">偏空</strong></div>
+            <div><span>信心程度</span><strong id="heroConfidence">中等</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section latest" id="latest">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">DAILY ANALYSIS</div>
+            <h2>今日研判</h2>
+            <p id="latestSub">每日发布 5 个品种，7 选 5 自由组合，图文记录结构与情景。</p>
+          </div>
+          <div class="today-chip" id="todayChip"><i class="live-dot" aria-hidden="true"></i>更新于 2026.12.25</div>
+        </div>
+        <div class="featured-tabs" id="featuredTabs" aria-label="今日发布品种"></div>
+        <div class="card-grid" id="featuredGrid">
+          <div class="empty-state">正在加载今日研判…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pool" id="pool">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">WATCHLIST</div>
+            <h2>关注品种</h2>
+            <p>7 个重点品种组成品种池，每天自由组合 5 个发布。</p>
+          </div>
+          <div class="pool-legend"><span class="legend-item"><i class="dot on" aria-hidden="true"></i>今日已发布</span><span class="legend-item"><i class="dot" aria-hidden="true"></i>今日未入选</span></div>
+        </div>
+        <div class="pool-grid" id="poolGrid"></div>
+      </div>
+    </section>
+
+    <section class="section method" id="method">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow light">RESEARCH METHOD</div>
+            <h2>每篇研判，回答四个问题</h2>
+            <p>不只给出方向，更写清依据、位置与应对方式，让复盘有据可查。</p>
+          </div>
+        </div>
+        <div class="method-grid">
+          <article>
+            <span class="method-no">01</span>
+            <h3>现在是什么结构？</h3>
+            <p>趋势、区间、突破、回踩，还是关键位置的争夺？先用K线定义当下的市场状态。</p>
+          </article>
+          <article>
+            <span class="method-no">02</span>
+            <h3>未来有哪几种情景？</h3>
+            <p>向上、向下、震荡分别对应什么走势，触发条件又是什么？把未来拆成可以观察的情景。</p>
+          </article>
+          <article>
+            <span class="method-no">03</span>
+            <h3>哪些位置最关键？</h3>
+            <p>标出关键支撑、压力与观察区域，用明确的位置替代模糊的感觉。</p>
+          </article>
+          <article>
+            <span class="method-no">04</span>
+            <h3>什么情况算判断失效？</h3>
+            <p>提前写下失效条件，让自己知道何时应该暂停、离场或重新评估，而不是硬扛。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#top" aria-label="回到顶部">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text"><strong>大宗商品分析</strong><small>COMMODITY INSIGHT</small></span>
+      </a>
+      <p class="footer-note">以K线记录结构，以文字沉淀判断。</p>
+      <div class="footer-links">
+        <button type="button" data-info="about">关于本站</button>
+        <button type="button" data-info="risk">风险提示</button>
+        <a href="admin.html">后台管理</a>
+        <span>© 2026 大宗商品分析</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button class="modal-close" type="button" aria-label="关闭弹窗">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><div class="noscript">本站需要启用 JavaScript 才能加载每日研判内容。</div></noscript>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/seed.js"></script>
+  <script src="assets/store.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
